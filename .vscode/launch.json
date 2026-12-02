@@ -1,0 +1,51 @@
+{
+    // F5 debuggt die gerade geöffnete star.js des jeweiligen Tages.
+    // Input-Datei wird aus dem gleichen Ordner genommen (test.txt / input.txt).
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Day: aktuelle Datei (test.txt)",
+            "program": "${file}",
+            "args": ["${fileDirname}/test.txt"],
+            "cwd": "${fileDirname}",
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**"]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Day: aktuelle Datei (input.txt)",
+            "program": "${file}",
+            "args": ["${fileDirname}/input.txt"],
+            "cwd": "${fileDirname}",
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**"]
+        },
+        {
+            "type": "node",
+            "request": "launch",
+            "name": "Day: auswählen…",
+            "program": "${workspaceFolder}/day${input:day}/star.js",
+            "args": ["${workspaceFolder}/day${input:day}/${input:inputFile}"],
+            "cwd": "${workspaceFolder}/day${input:day}",
+            "console": "integratedTerminal",
+            "skipFiles": ["<node_internals>/**"]
+        }
+    ],
+    "inputs": [
+        {
+            "id": "day",
+            "type": "promptString",
+            "description": "Welcher Tag? (z.B. 2)"
+        },
+        {
+            "id": "inputFile",
+            "type": "pickString",
+            "description": "Welche Input-Datei?",
+            "options": ["test.txt", "input.txt"],
+            "default": "test.txt"
+        }
+    ]
+}
